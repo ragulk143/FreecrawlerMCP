@@ -3,7 +3,7 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "free-web-reader-mcp"
+name = "freecrawlermcp"
 version = "0.1.0"
 description = "Free, local Ollama-powered MCP server to convert websites to clean Markdown and JSON."
 readme = "README.md"
@@ -15,4 +15,4 @@ dependencies = [
 ]
 
 [project.scripts]
-free-web-reader = "server:mcp.run"
+freecrawlermcp = "server:mcp.run"
