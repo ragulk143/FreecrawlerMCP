@@ -1,28 +1,149 @@
-# 🕷️ freecrawlermcp
+<div align="center">
 
-A lightweight, **0-cost local alternative to Firecrawl & Jina Reader** built on the **Model Context Protocol (MCP)** and **Ollama**. Give Claude Desktop, Cursor, Cline, or any MCP-compatible AI agent the ability to scrape live websites into clean Markdown or guaranteed-valid JSON—without monthly API fees.
+# 🕷️ FreecrawlerMCP
 
-## ✨ Features
-- **`read_website(url)`**: Strips ads, scripts, and navigation clutter, converting any live webpage into clean, factual Markdown.
-- **`extract_json(url, fields)`**: Uses Ollama's native JSON mode to extract targeted data fields directly into strict JSON.
-- **Zero-Config Model Detection**: Automatically detects whatever model you already have installed in Ollama (or override with `OLLAMA_MODEL`).
-- **Ultra-Lightweight (< 15 MB)**: Zero heavy ML runtimes—works out of the box even with lightweight 0.5B models.
+**Turn any live website into clean Markdown or strict JSON for your AI agents—locally, privately, and for \$0.**
 
-## 🚀 Quick Start
+[![Python 3.10+](https://shields.io)](https://python.org)
+[![MCP v2](https://shields.io)](https://modelcontextprotocol.io)
+[![Ollama](https://shields.io)](https://ollama.com)
+[![License: MIT](https://shields.io)](https://opensource.org)
 
-1. **Install directly from GitHub:**
+*A lightweight (< 15 MB), zero-API-key alternative to **Firecrawl** and **Jina Reader** powered by the Model Context Protocol and Ollama.*
+
+</div>
+
+---
+
+## 💡 Why FreecrawlerMCP?
+
+AI coding assistants and desktop agents (Claude Desktop, Cursor, Cline, OpenClaw) need live web context—reading documentation, checking changelogs, or extracting structured data. Commercial scraping APIs charge **\$16–\$99/month** and send your browsing data to third-party servers.
+
+**FreecrawlerMCP** runs 100% on your machine:
+
+| Feature | Commercial Web APIs | 🕷️ FreecrawlerMCP |
+| :--- | :--- | :--- |
+| **Monthly Cost** | \$16 – \$99 / mo | **\$0 (Forever Free)** |
+| **API Keys Required** | Yes | **None** |
+| **Privacy** | Cloud-processed | **100% Local via Ollama** |
+| **Footprint** | Heavy SDKs / Cloud infra | **< 15 MB (Pure Python)** |
+| **Model Setup** | Locked to vendor models | **Auto-detects your Ollama models** |
+
+---
+
+## ⚙️ How It Works
+
+```text
+  [ AI Agent: Claude / Cursor / Cline ]
+                   │
+                   ▼  (MCP Tool Call: read_website / extract_json)
+        ┌─────────────────────┐
+        │   FreecrawlerMCP    │  1. Fetches raw HTML via HTTPX
+        │     (server.py)     │  2. Strips scripts, ads & navbars (BS4)
+        └──────────┬──────────┘  3. Auto-detects installed Ollama model
+                   │
+                   ▼  (Local HTTP API)
+        ┌─────────────────────┐
+        │   Local Ollama      │  Converts text → Clean Markdown
+        │  (0.5B to 70B+ LLM) │  or Schema-Enforced JSON
+        └─────────────────────┘
+```
+
+---
+
+## 🛠️ Available MCP Tools
+
+### 1. `read_website(url: str)`
+Fetches any URL, strips DOM noise (`<script>`, `<style>`, `<nav>`, `<footer>`), and distills the core content into clean, factual Markdown notes without hallucinations.
+
+### 2. `extract_json(url: str, fields: str)`
+Scrapes a webpage and uses Ollama's native JSON-mode constraint to extract requested fields (e.g., `"title, pricing, release_date"`) into guaranteed-valid JSON.
+
+---
+
+## ⚡ Quick Start (1-Command Setup)
+
+### Prerequisites
+1. **[Ollama](https://ollama.com)** installed and running locally with at least one chat model pulled:
    ```bash
-   pip install git+https://github.com
+   ollama pull qwen2.5:0.5b   # Ultra-fast, lightweight (400 MB) — or use llama3.2, mistral, etc.
    ```
+2. **Python 3.10+** or **[`uv`](https://astral.sh)**.
 
-2. **Connect to Claude Desktop / Cursor (`mcp_config.json`):**
-   ```json
-   {
-     "mcpServers": {
-       "freecrawlermcp": {
-         "command": "freecrawlermcp"
-       }
-     }
-   }
-   ```
-   *(Optional: Pass `"env": {"OLLAMA_MODEL": "qwen2.5:0.5b"}` to pin a specific Ollama model.)*
+### Connect to Claude Desktop, Cursor, or Cline
+Add this snippet to your MCP configuration file (`claude_desktop_config.json` or `.cursor/mcp.json`)—no manual cloning required:
+
+```json
+{
+  "mcpServers": {
+    "freecrawlermcp": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com",
+        "freecrawlermcp"
+      ]
+    }
+  }
+}
+```
+
+<details>
+<summary><b>Alternative: Install via <code>pip</code></b></summary>
+
+```bash
+pip install git+https://github.com
+```
+
+Then configure your MCP client with:
+```json
+{
+  "mcpServers": {
+    "freecrawlermcp": {
+      "command": "freecrawlermcp"
+    }
+  }
+}
+```
+</details>
+
+---
+
+## 💬 Usage in Chat
+
+Once connected, interact with your AI agent normally and paste any link:
+
+- **Summarize Documentation:**
+  > *"Read `https://modelcontextprotocol.io` and summarize the core architecture."*
+- **Structured Data Extraction:**
+  > *"Extract `company_name, tagline, core_products` as JSON from `https://ollama.com`."*
+- **Research & Comparison:**
+  > *"Fetch `https://python.org` and list the latest Python release highlights."*
+
+---
+
+## 🔧 Environment Variables (Optional)
+
+FreecrawlerMCP works out of the box with zero configuration—including **automatic WSL2-to-Windows host bridging** and **automatic Ollama model detection**. To override defaults:
+
+| Variable | Description | Default |
+| :--- | :--- | :--- |
+| `OLLAMA_MODEL` | Pin a specific Ollama model tag | Auto-detects first non-embedding model |
+| `OLLAMA_HOST` | Custom Ollama server URL | `http://localhost:11434` (auto-bridges WSL2) |
+
+---
+
+## 🧪 Local Development & Testing
+
+```bash
+git clone https://github.com
+cd FreecrawlerMCP
+pip install -r requirements.txt
+python3 test.py
+```
+
+---
+
+## 📄 License
+
+MIT License — free to use, modify, and distribute.
