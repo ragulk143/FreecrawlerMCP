@@ -7,7 +7,8 @@ name = "freecrawlermcp"
 version = "0.1.0"
 description = "The $0, local Ollama-powered alternative to Firecrawl & Jina Reader for AI agents."
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     {name = "Ragul"}
 ]
