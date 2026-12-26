@@ -10,6 +10,7 @@
 [![Ollama](https://shields.io)](https://ollama.com)
 [![License: MIT](https://shields.io)](https://opensource.org)
 
+
 *A lightweight (< 15 MB), zero-API-key alternative to **Firecrawl** and **Jina Reader** powered by the Model Context Protocol and Ollama.*
 
 </div>
