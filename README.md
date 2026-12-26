@@ -4,6 +4,7 @@
 
 **Turn any live website into clean Markdown or strict JSON for your AI agents—locally, privately, and for \$0.**
 
+[![PyPI version](https://shields.io)](https://pypi.org)
 [![Python 3.10+](https://shields.io)](https://python.org)
 [![MCP v2](https://shields.io)](https://modelcontextprotocol.io)
 [![Ollama](https://shields.io)](https://ollama.com)
@@ -39,7 +40,7 @@ AI coding assistants and desktop agents (Claude Desktop, Cursor, Cline, OpenClaw
                    ▼  (MCP Tool Call: read_website / extract_json)
         ┌─────────────────────┐
         │   FreecrawlerMCP    │  1. Fetches raw HTML via HTTPX
-        │     (server.py)     │  2. Strips scripts, ads & navbars (BS4)
+        │  (freecrawlermcp)   │  2. Strips scripts, ads & navbars (BS4)
         └──────────┬──────────┘  3. Auto-detects installed Ollama model
                    │
                    ▼  (Local HTTP API)
@@ -61,7 +62,7 @@ Scrapes a webpage and uses Ollama's native JSON-mode constraint to extract reque
 
 ---
 
-## ⚡ Quick Start (1-Command Setup)
+## ⚡ Quick Start
 
 ### Prerequisites
 1. **[Ollama](https://ollama.com)** installed and running locally with at least one chat model pulled:
@@ -70,42 +71,26 @@ Scrapes a webpage and uses Ollama's native JSON-mode constraint to extract reque
    ```
 2. **Python 3.10+** or **[`uv`](https://astral.sh)**.
 
+### Install via `pip`
+```bash
+pip install freecrawlermcp
+```
+
 ### Connect to Claude Desktop, Cursor, or Cline
-Add this snippet to your MCP configuration file (`claude_desktop_config.json` or `.cursor/mcp.json`)—no manual cloning required:
+Add this snippet to your MCP configuration file (`claude_desktop_config.json` or `.cursor/mcp.json`):
 
 ```json
 {
   "mcpServers": {
     "freecrawlermcp": {
       "command": "uvx",
-      "args": [
-        "--from",
-        "git+https://github.com",
-        "freecrawlermcp"
-      ]
+      "args": ["freecrawlermcp"]
     }
   }
 }
 ```
 
-<details>
-<summary><b>Alternative: Install via <code>pip</code></b></summary>
-
-```bash
-pip install git+https://github.com
-```
-
-Then configure your MCP client with:
-```json
-{
-  "mcpServers": {
-    "freecrawlermcp": {
-      "command": "freecrawlermcp"
-    }
-  }
-}
-```
-</details>
+*(If using `pip` instead of `uvx`, set `"command": "freecrawlermcp"` with no `args`.)*
 
 ---
 
@@ -146,4 +131,4 @@ python3 test.py
 
 ## 📄 License
 
-MIT License — free to use, modify, and distribute.
+MIT License — see [LICENSE](LICENSE) for details.
