@@ -21,15 +21,19 @@ def get_ollama_base_url() -> str:
     return "http://localhost:11434"
 
 def get_model(base_url: str) -> str:
-    # 1. Use user's explicit env var if set
+    # 1. Use user's explicit env var if provided
     if os.environ.get("OLLAMA_MODEL"):
         return os.environ["OLLAMA_MODEL"]
-    # 2. Auto-detect the first model installed in user's Ollama
+    # 2. Auto-detect any installed text-generation model in user's Ollama
     try:
         res = httpx.get(f"{base_url}/api/tags", timeout=5.0)
-        models = res.json().get("models", [])
+        models = [
+            m["name"]
+            for m in res.json().get("models", [])
+            if "embed" not in m["name"].lower() and "minilm" not in m["name"].lower()
+        ]
         if models:
-            return models[0]["name"]
+            return models[0]
     except Exception:
         pass
     return "qwen2.5:0.5b"

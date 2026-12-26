@@ -1,6 +1,6 @@
 import asyncio
 from mcp.client import Client
-from server import mcp
+from freecrawlermcp import mcp
 
 async def main():
     async with Client(mcp) as client:
@@ -10,7 +10,7 @@ async def main():
 
         # 2. Test Tool 1: read_website
         print("\n--- Testing read_website ---")
-        md_res = await client.call_tool("read_website", {"url": "https://example.com"})
+        md_res = await client.call_tool("read_website", {"url": "https://ycombinator.com"})
         print(md_res.content[0].text)
 
         # 3. Test Tool 2: extract_json
@@ -18,7 +18,7 @@ async def main():
         json_res = await client.call_tool(
             "extract_json",
             {
-                "url": "https://example.com",
+                "url": "https://ycombinator.com",
                 "fields": "page_title, main_purpose, is_production_service"
             }
         )
