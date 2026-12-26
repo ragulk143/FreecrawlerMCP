@@ -3,7 +3,7 @@
 # 🕷️ FreecrawlerMCP
 
 **Turn any live website into clean Markdown or strict JSON for your AI agents—locally, privately, and for \$0.**
-
+[![DOI](https://zenodo.org/badge/github/1512294170.svg)](https://doi.org/10.5281/zenodo.25653431)
 [![PyPI version](https://shields.io)](https://pypi.org)
 [![Python 3.10+](https://shields.io)](https://python.org)
 [![MCP v2](https://shields.io)](https://modelcontextprotocol.io)
@@ -31,6 +31,8 @@ AI coding assistants and desktop agents (Claude Desktop, Cursor, Cline, OpenClaw
 | **Model Setup** | Locked to vendor models | **Auto-detects your Ollama models** |
 
 ---
+<img width="936" height="912" alt="Screenshot 2026-12-26 135634" src="https://github.com/user-attachments/assets/3faa83ad-69cf-424a-8f3c-625e5409219c" />
+
 
 ## ⚙️ How It Works
 
