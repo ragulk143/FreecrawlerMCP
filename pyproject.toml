@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "free-web-reader-mcp"
+version = "0.1.0"
+description = "Free, local Ollama-powered MCP server to convert websites to clean Markdown and JSON."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.0.0",
+    "httpx>=0.27.0",
+    "beautifulsoup4>=4.12.0",
+]
+
+[project.scripts]
+free-web-reader = "server:mcp.run"
