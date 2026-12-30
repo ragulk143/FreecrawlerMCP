@@ -4,6 +4,7 @@
 
 **Turn any live website into clean Markdown or strict JSON for your AI agents—locally, privately, and for \$0.**
 [![DOI](https://zenodo.org/badge/github/1512294170.svg)](https://doi.org/10.5281/zenodo.25653431)
+[![M8ven Score](https://m8ven.ai/badge/mcp/ragulk143/freecrawlermcp)](https://m8ven.ai/mcp/ragulk143/freecrawlermcp?s=readme)
 [![PyPI version](https://shields.io)](https://pypi.org)
 [![Python 3.10+](https://shields.io)](https://python.org)
 [![MCP v2](https://shields.io)](https://modelcontextprotocol.io)
